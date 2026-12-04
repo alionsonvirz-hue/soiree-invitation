@@ -277,7 +277,7 @@ document.querySelectorAll('#board, #answer, #personal-note').forEach(dialog => {
 
 function setUpPersonalNote() {
   const note = document.getElementById('personal-note');
-  const trigger = document.getElementById('dress-title');
+  const trigger = document.getElementById('program-one');
   const page = document.querySelector('.site-surface');
   const seenKey = 'soiree.personal-note.seen';
   if (!note.showModal || !('IntersectionObserver' in window)) return;

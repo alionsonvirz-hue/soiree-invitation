@@ -5,7 +5,7 @@
 <title>Мне исполняется 30! · 6 и 7 февраля 2027</title>
 <meta name="description" content="Приглашение на двухдневный юбилей. 6 февраля в ресторане «Фабрика», 7 февраля в загородном клубе «Журавка». Программа и анкета гостя.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23232321'/%3E%3Cpath fill='%23f7f5ef' d='M20 3Q21 18 35 20Q22 21 20 37Q18 22 5 20Q18 18 20 3Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -13,6 +13,7 @@
 <symbol id="envelope" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="m3.6 6.2 8.4 6.7 8.4-6.7"/></symbol>
 <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
 <symbol id="audio-bars" viewBox="0 0 24 24"><path d="M3.5 10v4M7.8 6.8v10.4M12 3v18M16.2 8v8M20.5 10v4"/></symbol>
+<filter id="photo-detail" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feConvolveMatrix order="3" kernelMatrix="0 -.08 0 -.08 1.32 -.08 0 -.08 0" edgeMode="duplicate" preserveAlpha="true"/></filter>
 </defs></svg>
 <dialog class="invitation-cover" id="invitation-cover" aria-modal="true" aria-label="Обложка приглашения на день рождения">
   <div class="cover-print" tabindex="-1" autofocus>
@@ -58,7 +59,7 @@
 <article class="chapter chapter-one" id="day-one" aria-labelledby="day-one-title">
   <header class="chapter-cover">
     <div class="chapter-card">
-      <p class="date-line"><time datetime="2027-02-06">6 февраля 2027</time></p>
+      <p class="date-line chapter-date"><time datetime="2027-02-06">6 февраля 2027</time></p>
       <h2 id="day-one-title">Первый день</h2>
       
     </div>
@@ -69,18 +70,9 @@
     <a class="map-link" href="https://yandex.ru/maps/?text=%D0%B3.%20%D0%91%D1%80%D1%8F%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9C%D0%B0%D0%B9%D1%81%D0%BA%D0%BE%D0%B9%20%D0%A1%D1%82%D0%B0%D1%87%D0%BA%D0%B8%2C%2011" target="_blank" rel="noopener noreferrer">Открыть на карте</a>
     <figure><img src="assets/restaurant.webp" width="1280" height="854" loading="lazy" alt="Зал ресторана «Фабрика» с зеленью под потолком, круглыми зеркалами и синими креслами"></figure>
   </section>
-<section class="info-card dress" id="dresscode" aria-labelledby="dress-title"><div class="dress-inner">
-<div class="dress-copy"><h2 id="dress-title" tabindex="-1">Дресс-код</h2><p>Чёрный, белый и немного блеска. Выбирай однотонный образ или сочетай оттенки. Серебряные пайетки станут красивым акцентом.</p>
-<div class="swatches" aria-label="Палитра дресс-кода"><figure><img src="assets/swatch-black.webp" alt="" width="72" height="72" loading="lazy"><figcaption>Чёрный</figcaption></figure><figure><img src="assets/swatch-white.webp" alt="" width="72" height="72" loading="lazy"><figcaption>Белый</figcaption></figure><figure><img src="assets/swatch-silver.webp" alt="" width="72" height="72" loading="lazy"><figcaption>Пайетки</figcaption></figure></div>
-<button class="text-button open-board" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Увеличить коллаж</button></div>
-<button class="dress-poster open-board" type="button" aria-haspopup="dialog" aria-label="Рассмотреть все образы дресс-кода в 4K">
-  <img src="assets/dresscode.webp" width="1122" height="1402" loading="lazy" alt="Полный коллаж из четырёх групп: образы в полный рост, чёрный и белый атлас, серебряные пайетки.">
-</button>
-</div></section>
-
 <section class="info-card agenda" aria-labelledby="program-one">
   <div class="section-layout">
-    <div class="section-lead"><h2 id="program-one">Программа дня</h2></div>
+    <div class="section-lead"><h2 id="program-one" tabindex="-1">Программа дня</h2></div>
     <div class="section-content">
       <ol class="schedule">
         <li><time datetime="15:30">15:30</time><div><h3>Сбор гостей</h3><p>Время для тёплых встреч и бокала игристого.</p></div></li>
@@ -93,27 +85,34 @@
 </section>
 <section class="info-card afterparty" id="afterparty" aria-labelledby="afterparty-title">
   <p class="date-line"><time datetime="2027-02-06T22:30">22:30</time></p>
-  <h2 id="afterparty-title">Продолжение вечера</h2>
-  <p class="afterparty-lead">Афтепати для самых стойких.</p>
-  <p>Клуб «Фабрика» на первом этаже. Будем танцевать, петь в караоке, веселиться на полную.</p>
+  <h2 id="afterparty-title">Афтепати для самых стойких</h2>
+  <p class="afterparty-copy">Клуб «Фабрика» на первом этаже. Будем танцевать, петь в караоке и веселиться на полную со всеми желающими.</p>
+  <figure class="club-photo"><img src="assets/fabrika-night.webp" width="1039" height="693" loading="lazy" decoding="async" alt="Клуб «Фабрика»: столики перед сценой с подсвеченной вывеской Fabrika"></figure>
 </section>
 <section class="info-card wishes" id="wishes" aria-labelledby="wishes-title">
   <div class="section-layout">
     <div class="section-lead"><h2 id="wishes-title">Пожелания</h2></div>
     <div class="section-content wish-list">
-      <div><h3>Ваше присутствие</h3><p>Если ты читаешь это приглашение, то я очень жду тебя на празднике 🤍</p></div>
       <div><h3>Письмо</h3><p>Возьмите, пожалуйста, ручку и напишите мне от руки письмо — поздравление, пожелание или просто то, что захочется сказать. Это дорогая для меня просьба 🫶</p></div>
-      <div><h3>Цветы</h3><p>Я очень люблю цветы. Мне будет трудно их увезти, поэтому прошу вас не дарить их в этот раз 🙏🏻</p></div>
+      <div><h3>Цветы</h3><p>Я очень люблю цветы, но мне будет трудно их увезти, поэтому прошу вас не дарить их в этот раз 🙏🏻</p></div>
     </div>
   </div>
 </section>
+<section class="info-card dress" id="dresscode" aria-labelledby="dress-title"><div class="dress-inner">
+<div class="dress-copy"><h2 id="dress-title" tabindex="-1">Дресс-код</h2><p>Чёрный, белый и немного блеска. Выбирай однотонный образ или сочетай оттенки. Серебряные пайетки станут красивым акцентом.</p>
+<div class="swatches" aria-label="Палитра дресс-кода"><figure><img src="assets/swatch-black.webp" alt="" width="72" height="72" loading="lazy"><figcaption>Чёрный</figcaption></figure><figure><img src="assets/swatch-white.webp" alt="" width="72" height="72" loading="lazy"><figcaption>Белый</figcaption></figure><figure><img src="assets/swatch-silver.webp" alt="" width="72" height="72" loading="lazy"><figcaption>Пайетки</figcaption></figure></div>
+<button class="text-button open-board" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Увеличить коллаж</button></div>
+<button class="dress-poster open-board" type="button" aria-haspopup="dialog" aria-label="Рассмотреть все образы дресс-кода в 4K">
+  <img src="assets/dresscode.webp" width="1122" height="1402" loading="lazy" alt="Полный коллаж из четырёх групп: образы в полный рост, чёрный и белый атлас, серебряные пайетки.">
+</button>
+</div></section>
 <p class="chapter-ending"><span>Завершение первого дня</span></p>
 </article>
 <article class="chapter chapter-two" id="day-two" aria-labelledby="day-two-title">
   <header class="chapter-cover">
     <div class="chapter-card">
-      <p class="date-line"><time datetime="2027-02-07">7 февраля 2027</time></p>
-      <h2 id="day-two-title">Второй день</h2>
+      <p class="date-line chapter-label">Второй день</p>
+      <h2 class="chapter-date" id="day-two-title"><time datetime="2027-02-07">7 февраля 2027</time></h2>
       <p class="birthday-note">Это мой день рождения 🤩</p>
     </div>
   </header>
@@ -141,17 +140,25 @@
       </ol>
     </div>
   </div>
+  <div class="country-album" role="group" aria-label="Зимние фотографии загородного клуба «Журавка»">
+    <figure class="album-sleigh"><img src="assets/zhuravka-sleigh.webp" width="800" height="533" loading="lazy" decoding="async" alt="Лошадь везёт сани с гостями по заснеженной территории «Журавки»"></figure>
+    <figure class="album-lake"><img src="assets/zhuravka-lake.webp" width="600" height="800" loading="lazy" decoding="async" alt="Белый мостик через замёрзший пруд"></figure>
+    <figure class="album-steam"><img src="assets/zhuravka-steam.webp" width="360" height="800" loading="lazy" decoding="async" alt="Банный чан под деревянной треногой на заснеженном берегу"></figure>
+    <figure class="album-lounge"><img src="assets/zhuravka-lounge.webp" width="800" height="528" loading="lazy" decoding="async" alt="Гостиная загородного дома с большим столом у окна"></figure>
+    <figure class="album-bedroom"><img src="assets/zhuravka-bedroom.webp" width="800" height="524" loading="lazy" decoding="async" alt="Светлая спальня в загородном доме"></figure>
+    <figure class="album-tub"><img src="assets/zhuravka-tub.webp" width="800" height="533" loading="lazy" decoding="async" alt="Деревянный настил и лестница к уличному банному чану"></figure>
+  </div>
 </section>
 <p class="chapter-ending"><span>Завершение второго дня</span></p>
 </article>
 <section class="info-card guest-info" id="details" aria-labelledby="details-title">
   <div class="section-lead"><h2 id="details-title">Дополнительная информация</h2></div>
   <div class="section-content">
-    <div><h3>Для гостей с детьми</h3><p>В ресторане имеется игровая комната 💃🏻</p></div>
+    <div><h3 class="guest-topic">Для гостей с детьми</h3><p>В ресторане имеется игровая комната 💃🏻</p></div>
     <div class="host-contact" id="anna">
-      <img class="host-portrait" src="assets/anna-portrait.webp" width="512" height="512" loading="lazy" decoding="async" alt="Анна, ведущая праздника">
-      <h3>Для пожеланий и сюрпризов</h3>
+      <h3 class="guest-topic">Для пожеланий и сюрпризов</h3>
       <p>Если у вас есть особые пожелания или вы готовите сюрприз, напишите Анне, прекрасной ведущей моего праздника. Она поможет и сохранит секрет 😍</p>
+      <img class="host-portrait" src="assets/anna-portrait.webp" width="512" height="512" loading="lazy" decoding="async" alt="Анна, ведущая праздника">
       <a class="phone-link" href="tel:+79103341968" aria-label="Позвонить Анне по номеру +7 (910) 334-19-68">+7 (910) 334-19-68</a>
       <a class="button host-message" href="sms:+79103341968">Написать Анне</a>
     </div>
@@ -208,5 +215,5 @@
 </dialog>
 <dialog id="answer" aria-labelledby="answer-title"><button class="close" type="button" aria-label="Закрыть ответ">×</button><h2 id="answer-title">Твоя анкета</h2><label for="response-text">Текст можно изменить перед отправкой.</label><textarea id="response-text" rows="6"></textarea><div class="answer-actions"><button class="button primary share-answer" type="button">Поделиться</button><button class="button outline copy-answer" type="button">Скопировать</button></div><p class="feedback" role="status" aria-live="polite"></p></dialog>
 
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body></html>

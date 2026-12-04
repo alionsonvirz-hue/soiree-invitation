@@ -96,7 +96,40 @@ main {
 }
 .chapter-cover .date-line { color: var(--cover-gold); }
 .chapter-cover h2 { margin-top: 12px; font-size: clamp(3.25rem, 8vw, 8.4rem); line-height: 1.04; letter-spacing: -.045em; }
-.birthday-note { margin-top: 14px; font-size: 1.12rem; }
+/* Day dividers use the same glint, with a different hierarchy for the birthday itself. */
+.chapter-one .chapter-date {
+  font-size: clamp(1.35rem, 2.85vw, 2.25rem);
+  line-height: 1.35;
+  letter-spacing: .085em;
+}
+.chapter-two .chapter-label { font-size: .9rem; letter-spacing: .16em; }
+.chapter-two .chapter-date {
+  margin: clamp(14px, 2.2vw, 26px) auto 0;
+  font-size: clamp(2.15rem, 7.5vw, 6.2rem);
+  letter-spacing: -.05em;
+  line-height: 1.13;
+}
+.chapter-date time { white-space: nowrap; }
+.birthday-note { margin-top: 12px; font: italic clamp(1.35rem, 3.2vw, 2.45rem)/1.32 var(--serif); }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .chapter-date time {
+      --date-ink: var(--cover-gold);
+      --date-light: #fffaf0;
+      display: inline-block;
+      background: linear-gradient(110deg, var(--date-ink) 40%, var(--date-light) 49%, var(--date-ink) 57%) 100% 50% / 280% 100% no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: date-glint 5s linear infinite;
+    }
+    .chapter-two .chapter-date time { --date-ink: #322b23; --date-light: #9c7951; }
+    @keyframes date-glint {
+      0%, 74% { background-position: 100% 50%; }
+      98%, 100% { background-position: 0% 50%; }
+    }
+  }
+}
 .chapter-ending {
   margin-top: var(--stack-gap);
   padding: 23px var(--card-gutter);
@@ -147,18 +180,73 @@ main {
 .afterparty { --sheet: #36332f; color: #fffaf0; border-color: #36332f; }
 .afterparty::before { content: ""; position: absolute; inset: 9px; border: 1px solid #786c5a; pointer-events: none; }
 .afterparty .date-line { color: #e4ceaa; }
-.afterparty h2 { margin: 12px auto 20px; }
-.afterparty-lead { font: italic clamp(1.4rem, 2.6vw, 2rem)/1.38 var(--serif); }
-.afterparty > p:last-child { margin: 12px auto 0; max-width: 43ch; }
+.chapter-one .schedule time, .afterparty time {
+  font: normal clamp(2.05rem, 4.5vw, 3.25rem)/1.12 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.035em;
+}
+.chapter-one .schedule h3, .chapter-one .schedule p {
+  font: 400 clamp(1.0625rem, 1.6vw, 1.18rem)/1.52 var(--sans);
+}
+.chapter-one .schedule h3 { margin-top: 6px; font-weight: 600; }
+.chapter-one .schedule p { color: var(--muted); margin-top: 3px; }
+.afterparty h2#afterparty-title { margin: 12px auto; font-size: clamp(1.35rem, 2.8vw, 2.1rem); }
+.afterparty-copy { max-width: 45ch; margin-inline: auto; }
+.club-photo, .country-album {
+  margin: clamp(24px, 4.2vw, 46px) calc(clamp(16px, 2.3vw, 32px) - var(--card-pad)) 0;
+}
+.club-photo img { width: 100%; aspect-ratio: 1.85; object-fit: cover; object-position: 50% 46%; }
+.afterparty, .country { padding-bottom: clamp(20px, 2.8vw, 38px); }
+.country-album {
+  display: grid;
+  aspect-ratio: 1.12;
+  gap: clamp(4px, .75vw, 8px);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  grid-template-areas:
+    "sleigh sleigh sleigh sleigh lake lake"
+    "sleigh sleigh sleigh sleigh lake lake"
+    "sleigh sleigh sleigh sleigh lake lake"
+    "steam steam lounge lounge lake lake"
+    "steam steam lounge lounge tub tub"
+    "steam steam bedroom bedroom tub tub"
+    "steam steam bedroom bedroom tub tub";
+}
+.country-album figure { min-width: 0; min-height: 0; overflow: hidden; background: #e4dfd4; }
+.country-album img {
+  width: 100%; height: 100%; object-fit: cover;
+  object-position: var(--crop, 50% 50%);
+  filter: url(#photo-detail) brightness(var(--light, 1.025)) contrast(var(--contrast, 1.025)) saturate(var(--color, .96));
+}
+.album-sleigh { grid-area: sleigh; --crop: 50% 100%; --light: 1.055; }
+.album-lake { grid-area: lake; --crop: 50% 69%; --color: .9; }
+.album-steam { grid-area: steam; --crop: 50% 47%; --light: 1.1; --contrast: 1.055; }
+.album-lounge { grid-area: lounge; --crop: 53% 54%; --color: .85; }
+.album-bedroom { grid-area: bedroom; --crop: 50% 59%; }
+.album-tub { grid-area: tub; --crop: 63% 55%; }
+@media (max-width: 600px) {
+  .country-album {
+    aspect-ratio: .59;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1.84fr 1fr .95fr 1fr;
+    grid-template-areas: "sleigh sleigh" "steam lake" "steam lounge" "bedroom tub";
+  }
+  .club-photo img { aspect-ratio: 1.55; }
+}
 .wish-list > div + div, .host-contact { border-top: 1px solid var(--rule); padding-top: 26px; margin-top: 26px; }
 .guest-info { --sheet: #f8f4ea; }
 .host-contact { scroll-margin-top: 24px; }
+.guest-topic { position: relative; width: fit-content; max-width: calc(100% - 2rem); margin-inline: auto; }
+.guest-topic::before {
+  content: ""; position: absolute; top: .56em; left: -.63em;
+  width: .18em; height: .18em; transform: rotate(45deg); background: var(--gold);
+}
 .host-portrait {
   width: clamp(132px, 32vw, 168px);
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  margin: 4px auto clamp(18px, 2.5vw, 26px);
+  margin: clamp(20px, 3vw, 30px) auto 12px;
   border: 4px solid var(--sheet);
   border-radius: 50%;
   box-shadow: 0 0 0 1px #bbab91;
