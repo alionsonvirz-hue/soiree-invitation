@@ -48,9 +48,53 @@ main, footer { text-align: center; }
 .date-line::before, .date-line::after { content: ""; flex: 0 1 46px; height: 1px; background: currentColor; opacity: .55; }
 .hero h1 { margin: 14px auto clamp(18px, 2.3vw, 36px); font-size: clamp(3rem, 5.9vw, 6.25rem); line-height: 1.02; letter-spacing: -.048em; }
 .hero h1 em { white-space: nowrap; font-weight: 400; }
-.portrait { position: relative; isolation: isolate; width: clamp(188px, 18vw, 280px); aspect-ratio: 4/5; margin: 0 auto clamp(28px, 2.5vw, 40px); }
-.portrait img { width: 100%; height: 100%; object-fit: cover; border-radius: 48% 48% 2px 2px; }
-.portrait::before { content: ""; position: absolute; inset: -5px; border: 1px solid #ac9574; border-radius: 48% 48% 2px 2px; z-index: -1; }
+.birthday-editorial {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: min(100%, 29.5rem);
+  aspect-ratio: 1 / 1.07;
+  margin: clamp(24px, 3vw, 42px) auto clamp(26px, 3vw, 42px);
+  text-align: left;
+  --mat: #fffdf7;
+}
+.editorial-print, .editorial-date, .editorial-chapter { position: absolute; }
+.editorial-print img { width: 100%; height: 100%; object-fit: cover; }
+.print-birthday { left: 44%; top: 5%; width: 50%; height: 55%; }
+.print-garden   { left: 1%; top: 34%; width: 41%; height: 24%; }
+.print-studio   { left: 10%; top: 60%; width: 27%; height: 40%; }
+.print-city     { left: 39%; top: 62%; width: 24%; height: 32%; }
+.print-cherry   { left: 65%; top: 49%; width: 33%; height: 33%; padding: 1.1%; background: var(--mat); }
+.print-birthday img { object-position: 50% 35%; }
+.print-studio img { object-position: 50% 100%; }
+.print-cherry img { object-position: 50% 35%; }
+.print-birthday::before, .print-garden::before, .print-studio::before {
+  content: ""; position: absolute; z-index: -1;
+  width: 60%; height: 54%; background: var(--mat);
+}
+.print-birthday::before { top: -2.7%; right: -3.4%; }
+.print-garden::before { top: -4%; left: -2%; }
+.print-studio::before { bottom: -1.7%; left: -4%; }
+.editorial-date {
+  left: 12%; top: 0; width: 30%; height: 32%;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+  gap: .45em; padding: 2.4%; background: #302d2b; color: #fff9ee;
+}
+.editorial-name { font: italic 2rem/1.05 var(--serif); font-size: clamp(1.45rem, 8.7cqi, 2.65rem); letter-spacing: -.05em; }
+.editorial-date time {
+  display: block; padding-top: .55em; width: 100%; border-top: 1px solid #b2a08c;
+  white-space: nowrap; font: 500 .875rem/1.25 var(--sans); font-size: clamp(.81rem, 3.3cqi, 1rem);
+  font-variant-numeric: lining-nums tabular-nums; color: #efdeca;
+}
+.editorial-chapter {
+  left: 65%; bottom: 0; width: 33%; color: #352c29;
+  font: normal 2.25rem/.93 var(--serif); font-size: clamp(1.9rem, 11.3cqi, 3.55rem);
+  letter-spacing: -.07em; white-space: nowrap;
+}
+.editorial-chapter span {
+  display: block; margin: 0 0 .11em .04em;
+  font-size: .56em; line-height: 1; font-style: italic; letter-spacing: -.055em;
+}
 .invitation-letter { max-width: 52ch; margin-inline: auto; text-wrap: pretty; }
 .personal-invite { margin: 16px auto 0; font: 400 clamp(1.38rem, 2.3vw, 1.85rem)/1.36 var(--serif); }
 .button { padding: 13px 23px; border: 1px solid var(--ink); border-radius: 2px; }
@@ -345,7 +389,6 @@ textarea { resize: vertical; margin: 14px 0; }
   .chapter-cover h2 { font-size: clamp(2.5rem, 11.65vw, 4.2rem); }
   .date-line { gap: 12px; letter-spacing: .105em; }
   .date-line::before, .date-line::after { flex-basis: 25px; }
-  .portrait { width: clamp(166px, 44vw, 223px); }
   .info-card { --card-pad: clamp(17px, 5.3vw, 29px); }
   .info-card h2 { font-size: clamp(1.95rem, 8.5vw, 2.9rem); }
   .dress { padding-inline: 7px; }
