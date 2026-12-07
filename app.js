@@ -203,38 +203,6 @@ document.addEventListener('keydown', event => {
 });
 window.matchMedia('(min-width:801px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
 
-const musicButton = document.querySelector('.music');
-const soundtrack = document.getElementById('soundtrack');
-const musicStatus = document.getElementById('music-status');
-function showPlayback(playing) {
-  musicButton.setAttribute('aria-pressed', String(playing));
-  musicButton.querySelector('span').textContent = playing ? 'Выключить' : 'Музыка';
-}
-function stopMusic() {
-  soundtrack.pause();
-  if (soundtrack.readyState > 0) soundtrack.currentTime = 0;
-  showPlayback(false);
-}
-musicButton.addEventListener('click', async () => {
-  musicStatus.hidden = true;
-  if (!soundtrack.paused) {
-    stopMusic();
-    return;
-  }
-  setMenu(false);
-  try {
-    await soundtrack.play();
-  } catch (error) {
-    if (error.name === 'AbortError') return;
-    showPlayback(false);
-    musicStatus.hidden = false;
-  }
-});
-soundtrack.addEventListener('playing', () => showPlayback(true));
-soundtrack.addEventListener('pause', () => showPlayback(false));
-soundtrack.addEventListener('ended', stopMusic);
-window.addEventListener('pagehide', stopMusic);
-
 const board = document.getElementById('board');
 const boardImage = board.querySelector('img');
 const boardViewport = board.querySelector('.board-content');
@@ -265,7 +233,7 @@ document.querySelectorAll('.open-board').forEach(button => button.addEventListen
   if (!boardImage.getAttribute('src')) boardImage.src = boardImage.dataset.src;
   openDialog(board);
 }));
-document.querySelectorAll('#board, #answer, #personal-note').forEach(dialog => {
+document.querySelectorAll('#board, #answer').forEach(dialog => {
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
@@ -274,39 +242,6 @@ document.querySelectorAll('#board, #answer, #personal-note').forEach(dialog => {
   });
   dialog.addEventListener('close', () => document.body.classList.remove('modal-open'));
 });
-
-function setUpPersonalNote() {
-  const note = document.getElementById('personal-note');
-  const trigger = document.getElementById('program-one');
-  const page = document.querySelector('.site-surface');
-  const seenKey = 'soiree.personal-note.seen';
-  if (!note.showModal || !('IntersectionObserver' in window)) return;
-  try { if (sessionStorage.getItem(seenKey)) return; } catch { /* In-memory dismissal still works. */ }
-
-  let timer;
-  const observer = new IntersectionObserver(([entry]) => {
-    clearTimeout(timer);
-    if (entry.isIntersecting) timer = setTimeout(showIfReading, 320);
-  }, { rootMargin: '0px 0px -12% 0px' });
-  function showIfReading() {
-    const title = trigger.getBoundingClientRect();
-    if (document.hidden || page.inert || document.body.classList.contains('modal-open') ||
-        title.bottom <= 0 || title.top >= window.innerHeight * .88) return;
-    observer.disconnect();
-    const picture = note.querySelector('picture');
-    picture.querySelectorAll('source').forEach(source => { source.srcset = source.dataset.srcset; });
-    const image = picture.querySelector('img');
-    image.src = image.dataset.src;
-    openDialog(note);
-    try { sessionStorage.setItem(seenKey, '1'); } catch { /* The observer is already disconnected. */ }
-    note.addEventListener('close', () => {
-      picture.remove();
-      trigger.focus({ preventScroll: true });
-    }, { once: true });
-  }
-  observer.observe(trigger);
-}
-setUpPersonalNote();
 
 const form = document.getElementById('rsvp-form');
 const answerDialog = document.getElementById('answer');
