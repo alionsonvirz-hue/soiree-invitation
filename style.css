@@ -230,7 +230,7 @@ main {
   aspect-ratio: 1.03;
   gap: clamp(4px, .75vw, 8px);
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-template-rows: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr)) repeat(2, minmax(0, 1.2fr)) repeat(3, minmax(0, 1fr));
   grid-template-areas:
     "house house house house lake lake"
     "house house house house lake lake"
@@ -248,7 +248,7 @@ main {
   filter: url(#photo-detail) brightness(var(--light, 1.025)) contrast(var(--contrast, 1.025)) saturate(var(--color, .96));
 }
 .album-house { grid-area: house; --crop: 50% 50%; }
-.album-sleigh { grid-area: sleigh; --crop: 50% 100%; --light: 1.055; }
+.album-sleigh { grid-area: sleigh; --crop: 50% 54%; --light: 1.055; }
 .album-lake { grid-area: lake; --crop: 50% 69%; --color: .9; }
 .album-steam { grid-area: steam; --crop: 50% 47%; --light: 1.1; --contrast: 1.055; }
 .album-lounge { grid-area: lounge; --crop: 53% 54%; --color: .85; }
@@ -256,10 +256,10 @@ main {
 .album-tub { grid-area: tub; --crop: 63% 55%; }
 @media (max-width: 600px) {
   .country-album {
-    aspect-ratio: .53;
+    aspect-ratio: .48;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 1.5fr 1.15fr 1.05fr 1fr;
-    grid-template-areas: "house house" "sleigh lake" "steam lounge" "tub bedroom";
+    grid-template-rows: 1.25fr 1.1fr .75fr .75fr .95fr;
+    grid-template-areas: "house house" "sleigh sleigh" "steam lake" "steam lounge" "tub bedroom";
   }
   .club-photo img { aspect-ratio: 1.55; }
 }
