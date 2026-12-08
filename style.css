@@ -99,7 +99,9 @@ main, footer { text-align: center; }
 .personal-invite { margin: 16px auto 0; font: 400 clamp(1.38rem, 2.3vw, 1.85rem)/1.36 var(--serif); }
 .button { padding: 13px 23px; border: 1px solid var(--ink); border-radius: 2px; }
 .button:hover { background: #463f36; color: white; }
-.hero .button { margin-top: 22px; }
+.program-link { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 22px; padding: 6px 12px; font: 550 1rem/1.4 var(--sans); }
+.program-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.program-arrow { font: 400 2rem/1 var(--sans); color: var(--gold); }
 /* Each piece of the invitation sits on its own sheet. */
 main {
   --stack-gap: clamp(36px, 6vw, 82px);
@@ -142,7 +144,7 @@ main {
 .birthday-note { margin-top: 12px; font: italic clamp(1.35rem, 3.2vw, 2.45rem)/1.32 var(--serif); }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   @supports (background-clip: text) or (-webkit-background-clip: text) {
-    .chapter-date time {
+    .chapter-date time, .program-arrow {
       --date-ink: var(--cover-gold);
       --date-light: #fffaf0;
       display: inline-block;
@@ -152,6 +154,7 @@ main {
       color: transparent;
       animation: date-glint 5s linear infinite;
     }
+    .program-arrow { --date-ink: var(--gold); --date-light: #ebcf98; }
     @keyframes date-glint {
       0%, 74% { background-position: 100% 50%; }
       98%, 100% { background-position: 0% 50%; }
@@ -216,7 +219,8 @@ main {
 .chapter .schedule h3, .chapter .schedule p {
   font: 400 clamp(1.0625rem, 1.6vw, 1.18rem)/1.52 var(--sans);
 }
-.chapter .schedule h3 { margin-top: 6px; font-weight: 600; }
+.chapter .schedule h3 { margin-top: 6px; }
+.chapter-one .schedule h3 { font-weight: 600; }
 .chapter .schedule p { color: var(--muted); margin-top: 3px; }
 .afterparty h2#afterparty-title { margin: 12px auto; font-size: clamp(1.35rem, 2.8vw, 2.1rem); }
 .afterparty-copy { max-width: 45ch; margin-inline: auto; }

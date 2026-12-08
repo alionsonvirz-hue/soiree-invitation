@@ -1,6 +1,10 @@
 function showInvitationCover() {
   const cover = document.getElementById('invitation-cover');
-  if (location.hash || history.state?.invitationOpened || history.state?.soireeScrollSkipped || !cover.showModal) return;
+  const isHistoryReturn = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  if (!cover.showModal || isHistoryReturn) return;
+
+  // Shared section links also start at the envelope. Links clicked inside the invitation keep their targets.
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 
   const opener = cover.querySelector('.letter-hit');
   const photo = cover.querySelector('.cover-photo');
@@ -9,12 +13,8 @@ function showInvitationCover() {
     if (!cover.open) return;
     cover.close();
     document.documentElement.classList.remove('cover-active');
-    if (!location.hash) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      title.focus({ preventScroll: true });
-    }
-    try { history.replaceState({ ...history.state, invitationOpened: true }, ''); } catch { /* Optional on restricted browsers. */ }
-    window.removeEventListener('hashchange', finish);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    title.focus({ preventScroll: true });
   }
   opener.addEventListener('click', () => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
@@ -22,7 +22,6 @@ function showInvitationCover() {
     window.setTimeout(finish, 450);
   }, { once: true });
   cover.addEventListener('cancel', event => { event.preventDefault(); finish(); });
-  window.addEventListener('hashchange', finish);
   photo.addEventListener('error', () => cover.classList.add('cover-photo-failed'), { once: true });
   photo.src = photo.dataset.coverSrc;
   document.documentElement.classList.add('cover-active');
