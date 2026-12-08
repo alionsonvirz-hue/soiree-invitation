@@ -436,13 +436,55 @@ html.cover-active { overflow: hidden; }
 .cover-photo-failed .cover-photo { visibility: hidden; }
 .cover-photo-failed .letter-hit { background: #ecdbc0; box-shadow: 0 2px 8px #624f3636; }
 .cover-photo-failed .letter-flap { opacity: 1; }
+/* The live page travels out of the envelope. Its normal position at the end
+   of the runway matches the last frame of the extraction. */
 html { scrollbar-gutter: stable; }
-.site-surface, .sheet-viewport { display: flow-root; }
-.invitation-cover.is-unsealed {
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 240ms ease-in 180ms;
-}
-.is-unsealed .letter-inscription { opacity: 0; }
+html.pull-started { overflow-anchor: none; }
+.cover-runway { height: 0; }
+.pull-started .cover-runway { height: var(--pull-distance); }
+.invitation-cover { z-index: 8; }
+.invitation-cover[hidden] { display: none; }
+.invitation-cover.is-unsealed { overflow: hidden; touch-action: pan-y pinch-zoom; pointer-events: none; }
+.is-unsealed .cover-print { pointer-events: none; position: relative; top: var(--sleeve-drop, 0px); }
+.is-unsealed .letter-inscription { opacity: 0; transition: opacity 110ms; }
 .is-unsealed .letter-lining { opacity: 1; }
-.is-unsealed .letter-flap { opacity: 1; transform: rotateX(165deg); transition: transform 320ms ease-out; }
+.is-unsealed .letter-flap { opacity: 1; transform: rotateX(165deg); transition: transform 500ms cubic-bezier(.24,.6,.3,1); }
+.is-unsealed .cover-date { display: none; }
+.pull-cue {
+  pointer-events: auto;
+  min-height: 32px;
+  color: var(--gold);
+  font: 500 .94rem/1.25 var(--sans);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.pull-cue:focus-visible { outline-offset: 2px; }
+.is-unsealed .pull-cue { position: relative; top: calc(0px - var(--sleeve-drop, 0px)); background: var(--paper); padding-inline: 6px; }
+.site-surface, .sheet-viewport { display: flow-root; }
+.pulling .sheet-viewport {
+  position: fixed;
+  z-index: 9;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  pointer-events: none;
+  background: #f8f5ed;
+  clip-path: polygon(var(--paper-outline));
+}
+.pulling .site-surface {
+  width: 100%;
+  height: var(--paper-depth, 100%);
+  overflow: hidden;
+  background: var(--paper);
+  transform-origin: 0 0;
+  transform: var(--paper-projection);
+}
+.pulling .masthead { margin-top: var(--mast-offset); }
+.pulling body::after { content: ""; display: block; height: 170vh; }
+@media (prefers-reduced-motion: reduce) {
+  .is-unsealed .letter-inscription, .is-unsealed .letter-flap { transition: none; }
+}

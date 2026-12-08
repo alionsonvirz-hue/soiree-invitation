@@ -1,31 +1,186 @@
 function showInvitationCover() {
   const cover = document.getElementById('invitation-cover');
   const isHistoryReturn = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
-  if (!cover.showModal || isHistoryReturn) return;
+  if (!cover.show || isHistoryReturn) return;
 
   // Shared section links also start at the envelope. Links clicked inside the invitation keep their targets.
   if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 
+  const root = document.documentElement;
+  const viewport = document.querySelector('.sheet-viewport');
+  const surface = viewport.querySelector('.site-surface');
+  const masthead = document.querySelector('.masthead');
+  const hero = surface.querySelector('.hero');
   const opener = cover.querySelector('.letter-hit');
+  const cue = cover.querySelector('.pull-cue');
   const photo = cover.querySelector('.cover-photo');
-  const title = document.getElementById('hero-title');
-  function finish() {
-    if (!cover.open) return;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const listeners = new AbortController();
+  const options = { signal: listeners.signal };
+  let armed = false;
+  let released = false;
+  let needsMeasure = true;
+  let frame = 0;
+  let startTime = 0;
+  let distance = 0;
+  let sleeveDrop = 0;
+  let envelope, width, height, mastHeight, maxPaperDepth;
+
+  function directEntry() {
+    const offset = distance ? Math.max(0, scrollY - distance) : 0;
+    listeners.abort();
+    cancelAnimationFrame(frame);
+    surface.inert = false;
     cover.close();
-    document.documentElement.classList.remove('cover-active');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    title.focus({ preventScroll: true });
+    root.classList.remove('cover-active', 'pull-started', 'pulling');
+    if (!location.hash) {
+      window.scrollTo({ top: offset, behavior: 'instant' });
+      document.getElementById('hero-title').focus({ preventScroll: true });
+    } else {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    }
   }
-  opener.addEventListener('click', () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const mix = (a, b, t) => a + (b - a) * t;
+  function ease(value, from, to) {
+    const t = clamp((value - from) / (to - from));
+    return t * t * (3 - 2 * t);
+  }
+
+  function measure() {
+    const previousWidth = width;
+    const oldDistance = distance;
+    const oldProgress = oldDistance ? clamp(scrollY / oldDistance) : 0;
+    width = root.clientWidth;
+    height = cover.clientHeight;
+    const bounds = opener.getBoundingClientRect();
+    envelope = { left: bounds.left, top: bounds.top - sleeveDrop, width: bounds.width, height: bounds.height };
+    mastHeight = masthead.offsetHeight;
+    // Keep enough printed material for the first card and the following section.
+    maxPaperDepth = Math.max(height, mastHeight + hero.offsetHeight) + Math.min(height / 2, 384);
+    if (!distance || previousWidth !== width) {
+      distance = Math.round(Math.max(520, Math.min(height * 1.15, 1100)));
+      root.style.setProperty('--pull-distance', distance + 'px');
+      if (oldDistance && !released && oldProgress > 0 && oldProgress < 1) {
+        window.scrollTo({ top: oldProgress * distance, behavior: 'instant' });
+      }
+    }
+    needsMeasure = false;
+  }
+
+  function render(now) {
+    frame = 0;
+    if (!armed) return;
+    if (released && scrollY >= distance - 0.5) return;
+    if (released) {
+      released = false;
+      cover.hidden = false;
+      surface.inert = true;
+      root.classList.add('pulling');
+      needsMeasure = true;
+    }
+    if (needsMeasure) measure();
+    const progress = clamp(scrollY / distance);
+    if (scrollY >= distance - 0.5) {
+      released = true;
+      cover.hidden = true;
+      root.classList.remove('pulling');
+      surface.inert = false;
+      document.getElementById('hero-title').focus({ preventScroll: true });
+      return;
+    }
+
+    // The top opens first. The two lower corners track the physical sleeve
+    // until its opening has passed below the viewport.
+    const peek = ease(now - startTime, 90, 570);
+    const fan = ease(progress, 0, .5);
+    const rise = ease(progress, 0, .57);
+    const withdraw = ease(progress, .56, .84);
+    const flatten = ease(progress, .84, 1);
+    const neck = envelope.width * .93;
+    const center = envelope.left + envelope.width / 2;
+    const mouth = envelope.top + envelope.height * .075;
+    const pocketDepth = envelope.height * .57;
+    sleeveDrop = (height - mouth + 6) * withdraw;
+    cover.style.setProperty('--sleeve-drop', sleeveDrop + 'px');
+
+    const topWidth = mix(neck, width, fan);
+    const topCenter = mix(center, width / 2, fan);
+    const bottomWidth = mix(neck, width, flatten);
+    const bottomCenter = mix(center, width / 2, flatten);
+    const edgeY = mix(mouth + sleeveDrop, height, flatten);
+    const tipY = edgeY + pocketDepth * (1 - flatten);
+    const peekTop = mix(mouth + pocketDepth - .1, envelope.top - envelope.height * .37, peek);
+    const topY = Math.min(tipY - .1, mix(peekTop, 0, rise));
+
+    // While the first sliver is still inside the V, show only the portion
+    // that actually clears the front of the envelope.
+    const insideV = clamp((topY - edgeY) / Math.max(.1, tipY - edgeY));
+    const visibleTop = mix(topWidth, bottomWidth * .02, insideV);
+    const visibleBase = bottomWidth * (1 - .98 * insideV);
+    const shoulderY = Math.max(topY, edgeY);
+    const point = (x, y) => x.toFixed(2) + 'px ' + y.toFixed(2) + 'px';
+    const outline = [
+      point(topCenter - visibleTop / 2, topY), point(topCenter + visibleTop / 2, topY),
+      point(bottomCenter + visibleBase / 2, shoulderY), point(bottomCenter + bottomWidth * .01, tipY),
+      point(bottomCenter - bottomWidth * .01, tipY), point(bottomCenter - visibleBase / 2, shoulderY)
+    ];
+
+    // Project the live page all the way to the deepest visible point of the V.
+    // The envelope outline crops the sides; the source ends below the tip.
+    const depth = Math.max(1, tipY - topY);
+    const span = Math.min(depth * width / bottomWidth, maxPaperDepth);
+    const printBase = Math.min(topWidth, Math.max(bottomWidth, depth * width / span));
+    const topLeft = topCenter - topWidth / 2;
+    const bottomLeft = bottomCenter - printBase / 2;
+    const ratio = topWidth / printBase;
+    const map = [
+      topWidth / width, 0, 0, 0,
+      (ratio * bottomLeft - topLeft) / span, (ratio * (topY + depth) - topY) / span, 0, (ratio - 1) / span,
+      0, 0, 1, 0, topLeft, topY, 0, 1
+    ];
+    viewport.style.setProperty('--paper-outline', outline.join(','));
+    viewport.style.setProperty('--paper-depth', Math.ceil(span) + 2 + 'px');
+    viewport.style.setProperty('--paper-projection', 'matrix3d(' + map.join(',') + ')');
+    viewport.style.setProperty('--mast-offset', -mastHeight * (1 - ease(progress, .69, .98)) + 'px');
+    if (peek < 1) requestFrame();
+  }
+  function requestFrame() {
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+
+  function unseal() {
+    if (armed) return;
+    if (reducedMotion.matches) { directEntry(); return; }
+    armed = true;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    startTime = performance.now();
+    root.classList.remove('cover-active');
+    root.classList.add('pull-started', 'pulling');
     cover.classList.add('is-unsealed');
-    window.setTimeout(finish, 450);
-  }, { once: true });
-  cover.addEventListener('cancel', event => { event.preventDefault(); finish(); });
+    opener.disabled = true;
+    cue.hidden = false;
+    cue.focus({ preventScroll: true });
+    render(performance.now());
+  }
+
+  opener.addEventListener('click', unseal, options);
+  cue.addEventListener('click', () => {
+    window.scrollTo({ top: distance, behavior: 'smooth' });
+  }, options);
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !released) directEntry();
+  }, options);
+  window.addEventListener('scroll', requestFrame, { ...options, passive: true });
+  window.addEventListener('resize', () => { needsMeasure = true; requestFrame(); }, options);
+  window.addEventListener('hashchange', () => { if (!released) directEntry(); }, options);
+  reducedMotion.addEventListener('change', () => { if (armed && reducedMotion.matches) directEntry(); }, options);
   photo.addEventListener('error', () => cover.classList.add('cover-photo-failed'), { once: true });
   photo.src = photo.dataset.coverSrc;
-  document.documentElement.classList.add('cover-active');
-  cover.showModal();
+  surface.inert = true;
+  cover.show();
+  root.classList.add('cover-active');
 }
 showInvitationCover();
 
