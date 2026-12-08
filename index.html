@@ -5,8 +5,8 @@
 <title>Мне исполняется 30! · 6 и 7 февраля 2027</title>
 <meta name="description" content="Приглашение на двухдневный юбилей. 6 февраля в ресторане «Фабрика», 7 февраля в загородном клубе «Журавка». Программа и анкета гостя.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23232321'/%3E%3Cpath fill='%23f7f5ef' d='M20 3Q21 18 35 20Q22 21 20 37Q18 22 5 20Q18 18 20 3Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=22">
-<script defer src="app.js?v=22"></script>
+<link rel="stylesheet" href="style.css?v=24">
+<script defer src="app.js?v=24"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -15,24 +15,16 @@
 <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
 <filter id="photo-detail" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feConvolveMatrix order="3" kernelMatrix="0 -.08 0 -.08 1.32 -.08 0 -.08 0" edgeMode="duplicate" preserveAlpha="true"/></filter>
 </defs></svg>
-<dialog class="invitation-cover" id="invitation-cover" aria-modal="true" aria-label="Обложка приглашения на день рождения">
-  <div class="cover-print">
-    <div class="cover-window">
-      <div class="cover-stage">
-        <img class="cover-photo" width="1122" height="1402" data-cover-src="assets/invitation-envelope.webp" alt="Именинница держит в руках конверт с приглашением" fetchpriority="high">
-        <button class="letter-hit" type="button" autofocus aria-label="Открыть приглашение">
-          <span class="letter-lining" aria-hidden="true"></span>
-          <span class="letter-flap" aria-hidden="true"></span>
-          <span class="letter-inscription">Открыть<br>приглашение</span>
-        </button>
-      </div>
-    </div>
-    <div class="cover-imprint"><span class="cover-signature">Soirée</span><button class="pull-cue" type="button" hidden>Листай вниз</button><span class="cover-date">6–7 февраля 2027</span></div>
-  </div>
+<dialog class="invitation-cover" id="invitation-cover" aria-label="Приглашение на день рождения Лизы">
+  <button class="letter-hit" type="button" aria-label="Открыть приглашение" autofocus>
+    <span class="letter-card" aria-hidden="true"></span>
+    <span class="letter-pocket" aria-hidden="true"></span>
+    <span class="letter-flap">
+      <span class="letter-inscription">Открыть<br>приглашение</span>
+      <span class="letter-seal" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#spark"/></svg></span>
+    </span>
+  </button>
 </dialog>
-<div class="cover-runway" aria-hidden="true"></div>
-<div class="sheet-viewport">
-<div class="site-surface">
 <a class="skip" href="#main">К приглашению</a>
 <header class="masthead" id="top"><div class="nav-inner">
 <a class="wordmark" href="#top" aria-label="Soirée, к началу приглашения">Soirée<svg aria-hidden="true"><use href="#spark"/></svg></a>
@@ -198,8 +190,6 @@
 </section>
 </main>
 <footer><div class="footer-inner"><a class="wordmark" href="#top" aria-label="Soirée, вернуться к началу">Soirée<svg aria-hidden="true"><use href="#spark"/></svg></a><a class="top-link" href="#top">К началу</a></div></footer>
-</div>
-</div>
 <dialog id="board" aria-label="Все образы дресс-кода">
   <div class="board-top"><strong>Дресс-код</strong><div class="board-tools">
     <button type="button" class="board-zoom" aria-pressed="false">Приблизить</button>
