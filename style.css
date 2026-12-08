@@ -366,7 +366,29 @@ html.cover-active { overflow: hidden; }
   background: #f4eee3;
   color: #473b2d;
 }
-.invitation-cover[open] { display: grid; place-items: center; }
+.invitation-cover[open] {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  justify-items: center; align-content: safe center;
+  row-gap: clamp(24px, 5vh, 48px); overflow-y: auto;
+}
+.cover-heading { text-align: center; }
+.cover-heading h1 {
+  max-width: 16ch; margin-inline: auto;
+  font-size: clamp(2rem, 5.2vw, 3.75rem); line-height: 1.06; letter-spacing: -.035em;
+}
+.cover-heading p {
+  margin-top: .65em; color: #705e48;
+  font: italic 400 clamp(1.05rem, 2.2vw, 1.4rem)/1.32 var(--serif);
+}
+@media (max-width: 360px) {
+  .cover-heading h1 { font-size: 1.75rem; }
+}
+@media (max-height: 450px) and (min-aspect-ratio: 1/1) {
+  .invitation-cover[open] { row-gap: 14px; }
+  .cover-heading h1 { max-width: none; font-size: 1.85rem; }
+  .cover-heading p { margin-top: .25em; font-size: 1rem; }
+  .invitation-cover .letter-hit { width: min(81vw, 29rem, 85vh); }
+}
 .invitation-cover::backdrop { background: transparent; }
 .letter-hit {
   position: relative; isolation: isolate;
