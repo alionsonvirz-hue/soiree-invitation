@@ -5,7 +5,7 @@
 <title>Мне исполняется 30! · 6 и 7 февраля 2027</title>
 <meta name="description" content="Приглашение на двухдневный юбилей. 6 февраля в ресторане «Фабрика», 7 февраля в загородном клубе «Журавка». Программа и анкета гостя.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23232321'/%3E%3Cpath fill='%23f7f5ef' d='M20 3Q21 18 35 20Q22 21 20 37Q18 22 5 20Q18 18 20 3Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -15,21 +15,20 @@
 <filter id="photo-detail" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feConvolveMatrix order="3" kernelMatrix="0 -.08 0 -.08 1.32 -.08 0 -.08 0" edgeMode="duplicate" preserveAlpha="true"/></filter>
 </defs></svg>
 <dialog class="invitation-cover" id="invitation-cover" aria-modal="true" aria-label="Обложка приглашения на день рождения">
-  <div class="cover-print" tabindex="-1" autofocus>
+  <div class="cover-print">
     <div class="cover-window">
       <div class="cover-stage">
         <img class="cover-photo" width="1122" height="1402" data-cover-src="assets/invitation-envelope.webp" alt="Именинница держит в руках конверт с приглашением" fetchpriority="high">
-        <button class="letter-hit" type="button" aria-label="Открыть приглашение">
+        <button class="letter-hit" type="button" autofocus aria-label="Открыть приглашение">
           <span class="letter-lining" aria-hidden="true"></span>
           <span class="letter-flap" aria-hidden="true"></span>
           <span class="letter-inscription">Открыть<br>приглашение</span>
         </button>
       </div>
     </div>
-    <div class="cover-imprint"><span class="cover-signature">Soirée</span><button class="pull-cue" type="button" hidden>Листай вниз</button><span class="cover-date">6–7 февраля 2027</span></div>
+    <div class="cover-imprint"><span class="cover-signature">Soirée</span><span class="cover-date">6–7 февраля 2027</span></div>
   </div>
 </dialog>
-<div class="cover-runway" aria-hidden="true"></div>
 <div class="sheet-viewport">
 <div class="site-surface">
 <a class="skip" href="#main">К приглашению</a>
@@ -46,10 +45,10 @@
     <h1 id="hero-title" tabindex="-1">Мне исполняется <em>30!</em></h1>
     <figure class="birthday-editorial" aria-label="Лиза. Глава 30">
       <div class="editorial-date"><span class="editorial-name">Лиза</span><time datetime="1997-02-07" aria-label="Дата рождения: 7 февраля 1997 года">07.02.1997</time></div>
-      <div class="editorial-print print-birthday"><img src="assets/liza-birthday.webp" width="933" height="1280" alt="Лиза с тортом и свечами в форме числа 30" decoding="async"></div>
-      <div class="editorial-print print-garden"><img src="assets/liza-garden.webp" width="1280" height="826" alt="Лиза в саду" decoding="async"></div>
-      <div class="editorial-print print-studio"><img src="assets/liza-studio.webp" width="800" height="1280" alt="Чёрно-белый портрет Лизы в полный рост у окна" decoding="async"></div>
-      <div class="editorial-print print-city"><img src="assets/liza-city.webp" width="853" height="1280" alt="Лиза на городской улице в светлом пальто" decoding="async"></div>
+      <div class="editorial-print print-birthday"><img src="assets/liza-birthday-30.webp" width="933" height="1280" alt="Лиза с тортом и свечами в форме числа 30" decoding="async"></div>
+      <div class="editorial-print print-chair"><img src="assets/liza-chair.webp" width="1200" height="896" alt="Чёрно-белый портрет Лизы со сложенными на спинке стула руками" decoding="async"></div>
+      <div class="editorial-print print-roses"><img src="assets/liza-roses.webp" width="896" height="1200" alt="Лиза в чёрном платье среди корзин с розами" decoding="async"></div>
+      <div class="editorial-print print-portrait"><img src="assets/liza-portrait.webp" width="896" height="1200" alt="Чёрно-белый портрет Лизы в белой рубашке и тёмном жакете" decoding="async"></div>
       <div class="editorial-print print-cherry"><img src="assets/liza-cherry.webp" width="896" height="1200" alt="Лиза с розовым тортом и вишнями" decoding="async"></div>
       <figcaption class="editorial-chapter"><span>Глава</span> 30</figcaption>
     </figure>
@@ -60,6 +59,7 @@
     <a class="button primary" href="#day-one"><svg class="icon" aria-hidden="true"><use href="#envelope"/></svg>Программа праздника</a>
   </div>
 </section>
+<p class="birthday-aside">Мой день рождения 7 февраля, но отмечать начнём 6. <em>(И нет, я не суеверная 😍)</em></p>
 <div id="evening"></div><div id="event-details"></div>
 <article class="chapter chapter-one" id="day-one" aria-labelledby="day-one-title">
   <header class="chapter-cover">
@@ -83,15 +83,15 @@
         <li><time datetime="15:30">15:30</time><div><h3>Сбор гостей</h3><p>Время для тёплых встреч и бокала игристого.</p></div></li>
         <li><time datetime="16:00">16:00</time><div><h3>Начало праздника</h3></div></li>
         <li><time datetime="21:00">21:00</time><div><h3>Праздничный торт</h3></div></li>
-        <li><time datetime="22:00">22:00</time><div><h3>Заключительные танцы</h3><p>После танцев переезжаем на загородную площадку, где пройдёт второй день моего праздника.</p></div></li>
+        <li><time datetime="22:00">22:00</time><div><h3>Трансфер в «Журавку»</h3><p>Организованным трансфером все желающие перемещаются на загородную площадку, где пройдёт второй день моего праздника. Также вы можете приехать туда самостоятельно и на следующий день.</p></div></li>
       </ol>
     </div>
   </div>
 </section>
 <section class="info-card afterparty" id="afterparty" aria-labelledby="afterparty-title">
   <p class="date-line"><time datetime="2027-02-06T22:30">22:30</time></p>
-  <h2 id="afterparty-title">Афтепати для самых стойких</h2>
-  <p class="afterparty-copy">Клуб «Фабрика» на первом этаже. Будем танцевать, петь в караоке и веселиться на полную со всеми желающими.</p>
+  <h2 id="afterparty-title">Афтепати</h2>
+  <p class="afterparty-copy">Самые энергичные могут остаться на вечеринку в клубе «Фабрика», который находится на первом этаже, и зафиналить этот день танцами и песнями в караоке.</p>
   <figure class="club-photo"><img src="assets/fabrika-night.webp" width="1039" height="693" loading="lazy" decoding="async" alt="Клуб «Фабрика»: столики перед сценой с подсвеченной вывеской Fabrika"></figure>
 </section>
 <section class="info-card wishes" id="wishes" aria-labelledby="wishes-title">
@@ -116,24 +116,32 @@
 <article class="chapter chapter-two" id="day-two" aria-labelledby="day-two-title">
   <header class="chapter-cover">
     <div class="chapter-card">
-      <p class="date-line chapter-label">Второй день</p>
-      <h2 class="chapter-date" id="day-two-title"><time datetime="2027-02-07">7 февраля 2027</time></h2>
+      <p class="date-line chapter-date"><time datetime="2027-02-07">7 февраля 2027</time></p>
+      <h2 id="day-two-title">Второй день</h2>
       <p class="birthday-note">Это мой день рождения 🤩</p>
     </div>
   </header>
   <section class="info-card venue" aria-labelledby="day-two-place">
     <h3 id="day-two-place">Загородный клуб «Журавка»</h3>
+  <div class="country-album" role="group" aria-label="Зимние фотографии загородного клуба «Журавка»">
+    <figure class="album-house"><img src="assets/guest-house.webp" width="1280" height="818" loading="lazy" alt="Двухэтажный деревянный дом загородного клуба «Журавка» зимой"></figure>
+    <figure class="album-sleigh"><img src="assets/zhuravka-sleigh.webp" width="800" height="533" loading="lazy" decoding="async" alt="Лошадь везёт сани с гостями по заснеженной территории «Журавки»"></figure>
+    <figure class="album-lake"><img src="assets/zhuravka-lake.webp" width="600" height="800" loading="lazy" decoding="async" alt="Белый мостик через замёрзший пруд"></figure>
+    <figure class="album-steam"><img src="assets/zhuravka-steam.webp" width="360" height="800" loading="lazy" decoding="async" alt="Банный чан под деревянной треногой на заснеженном берегу"></figure>
+    <figure class="album-lounge"><img src="assets/zhuravka-lounge.webp" width="800" height="528" loading="lazy" decoding="async" alt="Гостиная загородного дома с большим столом у окна"></figure>
+    <figure class="album-bedroom"><img src="assets/zhuravka-bedroom.webp" width="800" height="524" loading="lazy" decoding="async" alt="Светлая спальня в загородном доме"></figure>
+    <figure class="album-tub"><img src="assets/zhuravka-tub.webp" width="800" height="533" loading="lazy" decoding="async" alt="Деревянный настил и лестница к уличному банному чану"></figure>
+  </div>
     <p class="street">Брянская область, Навлинский район, село Журавка, ул. Центральная, дом 1а</p>
     <a class="map-link" href="https://yandex.ru/maps/?text=%D0%91%D1%80%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%20%D0%9D%D0%B0%D0%B2%D0%BB%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%2C%20%D1%81%D0%B5%D0%BB%D0%BE%20%D0%96%D1%83%D1%80%D0%B0%D0%B2%D0%BA%D0%B0%2C%20%D1%83%D0%BB.%20%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%2C%20%D0%B4%D0%BE%D0%BC%201%D0%B0" target="_blank" rel="noopener noreferrer">Открыть на карте</a>
-    <figure><img src="assets/guest-house.webp" width="1280" height="818" loading="lazy" alt="Двухэтажный деревянный дом загородного клуба «Журавка» зимой"></figure>
   </section>
 <section class="info-card agenda country" aria-labelledby="program-two">
   <div class="section-layout">
     <div class="section-lead"><h2 id="program-two">Программа второго дня</h2></div>
     <div class="section-content">
       <ol class="schedule">
-        <li><span class="word-time">На рассвете</span><div><h3>Сбор гостей</h3><p>Не будем терять ни минуты 💃🏻</p></div></li>
-        <li><span class="word-time">Днём</span><div><h3>Продолжение банкета</h3><ul class="activities" aria-label="Дневная программа">
+        <li><span class="word-time">Утро</span><div><p>Сбор гостей в гостиной двухэтажного дома.</p></div></li>
+        <li><span class="word-time">День</span><div><ul class="activities" aria-label="Дневная программа">
           <li>Вас ждёт продолжение банкета в загородном формате, в неформальной обстановке.</li>
           <li>Животворящая шурпа от папы.</li>
           <li>Верховая езда для желающих.</li>
@@ -141,17 +149,9 @@
           <li>Легендарные конкурсы.</li>
           <li>Песни со всеми гостями 🫶</li>
         </ul></div></li>
-        <li><time datetime="17:00">17:00</time><div><h3>Русская баня</h3><p>Русская баня с чаном для девочек и русская баня с чаном для мальчиков.</p><p class="relax">Релакс тайм</p></div></li>
+        <li><span class="word-time">Вечер · <time datetime="17:00">17:00</time></span><div><h3>Баня 🥰</h3><p>Русская баня с чаном для девочек и русская баня с чаном для мальчиков. Париться будем раздельно, у каждого своя баня 🫶</p></div></li>
       </ol>
     </div>
-  </div>
-  <div class="country-album" role="group" aria-label="Зимние фотографии загородного клуба «Журавка»">
-    <figure class="album-sleigh"><img src="assets/zhuravka-sleigh.webp" width="800" height="533" loading="lazy" decoding="async" alt="Лошадь везёт сани с гостями по заснеженной территории «Журавки»"></figure>
-    <figure class="album-lake"><img src="assets/zhuravka-lake.webp" width="600" height="800" loading="lazy" decoding="async" alt="Белый мостик через замёрзший пруд"></figure>
-    <figure class="album-steam"><img src="assets/zhuravka-steam.webp" width="360" height="800" loading="lazy" decoding="async" alt="Банный чан под деревянной треногой на заснеженном берегу"></figure>
-    <figure class="album-lounge"><img src="assets/zhuravka-lounge.webp" width="800" height="528" loading="lazy" decoding="async" alt="Гостиная загородного дома с большим столом у окна"></figure>
-    <figure class="album-bedroom"><img src="assets/zhuravka-bedroom.webp" width="800" height="524" loading="lazy" decoding="async" alt="Светлая спальня в загородном доме"></figure>
-    <figure class="album-tub"><img src="assets/zhuravka-tub.webp" width="800" height="533" loading="lazy" decoding="async" alt="Деревянный настил и лестница к уличному банному чану"></figure>
   </div>
 </section>
 <p class="chapter-ending"><span>Завершение второго дня</span></p>
@@ -162,35 +162,36 @@
     <div><h3 class="guest-topic">Для гостей с детьми</h3><p>В ресторане имеется игровая комната 💃🏻</p></div>
     <div class="host-contact" id="anna">
       <h3 class="guest-topic">Для пожеланий и сюрпризов</h3>
-      <p>Если у вас есть особые пожелания или вы готовите сюрприз, напишите Анне, прекрасной ведущей моего праздника. Она поможет и сохранит секрет 😍</p>
+      <p><strong>ЕСЛИ</strong> у вас есть особые пожелания или вы готовите сюрприз, напишите Анне, прекрасной ведущей моего праздника. Она поможет и сохранит секрет 😍</p>
       <img class="host-portrait" src="assets/anna-portrait.webp" width="512" height="512" loading="lazy" decoding="async" alt="Анна, ведущая праздника">
       <a class="phone-link" href="tel:+79103341968" aria-label="Позвонить Анне по номеру +7 (910) 334-19-68">+7 (910) 334-19-68</a>
       <a class="button host-message" href="sms:+79103341968">Написать Анне</a>
     </div>
+    <div><h3 class="guest-topic">Трансфер</h3><p>Кто будет без машины, обязательно укажите это <a href="#reply">в анкете</a> 🙏🏻</p></div>
   </div>
 </section>
 <section class="info-card reply" id="reply" aria-labelledby="reply-title">
   <div class="reply-inner"><div class="questionnaire-intro">
     <h2 id="reply-title">Анкета для гостя</h2>
-    <p>Заполни анкету и отправь ответы в чат, где тебе пришло приглашение.</p>
+    <p>Дай знать, сможешь ли ты прийти. Если будешь с нами, отметь дни и нужен ли тебе трансфер.</p>
   </div>
-  <form id="rsvp-form">
+  <form id="rsvp-form" method="post" target="_top" action="https://docs.google.com/forms/d/e/1FAIpQLSet3uJcQXfHefktLqI1A5mTXuZSaoDvw3rdL_Oom-I1QU8cWw/formResponse">
     <label class="name-label" for="guest-name">Имя и фамилия</label>
-    <input id="guest-name" type="text" name="guestName" autocomplete="name" required maxlength="150" pattern=".*[^\s].*" title="Введи имя и фамилию">
+    <input id="guest-name" type="text" name="entry.1861975793" autocomplete="name" required maxlength="150" pattern=".*[^\s].*" title="Введи имя и фамилию">
     <fieldset class="guest-question"><legend>Прошу подтвердить твоё присутствие 🥰</legend><div class="choices">
-      <label><input type="radio" name="attendance" value="yes" required><span>Приду</span></label>
-      <label><input type="radio" name="attendance" value="no" required><span>Не приду</span></label>
+      <label><input type="radio" name="entry.759437463" value="Приду" required><span>Приду</span></label>
+      <label><input type="radio" name="entry.759437463" value="Не приду" required><span>Не приду</span></label>
     </div></fieldset>
     <fieldset class="guest-question" id="transfer-question"><legend>Нужен ли трансфер?</legend><div class="choices">
-      <label><input type="radio" name="transfer" value="Да" required><span>Да</span></label>
-      <label><input type="radio" name="transfer" value="Нет" required><span>Нет</span></label>
+      <label><input type="radio" name="entry.1246262423" value="Да" required><span>Да</span></label>
+      <label><input type="radio" name="entry.1246262423" value="Нет" required><span>Нет</span></label>
     </div></fieldset>
     <fieldset class="guest-question" id="days-question"><legend>Сколько дней ты будешь на празднике?</legend><div class="choices days">
-      <label><input type="radio" name="days" value="Только на первом" required><span>Только на первом</span></label>
-      <label><input type="radio" name="days" value="Только на втором" required><span>Только на втором</span></label>
-      <label><input type="radio" name="days" value="Два дня с тобой" required><span>Два дня с тобой</span></label>
+      <label><input type="radio" name="entry.665247196" value="Только на первом" required><span>Только на первом</span></label>
+      <label><input type="radio" name="entry.665247196" value="Только на втором" required><span>Только на втором</span></label>
+      <label><input type="radio" name="entry.665247196" value="Два дня с тобой" required><span>Два дня с тобой</span></label>
     </div></fieldset>
-    <button class="button primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#envelope"/></svg>Подготовить ответ</button>
+    <button class="button primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#envelope"/></svg>Отправить анкету</button>
   </form></div>
 </section>
 </main>
@@ -207,7 +208,6 @@
     <img data-src="assets/dresscode-detail.webp" width="3072" height="3840" alt="Утверждённый дресс-код целиком. Приблизьте изображение, чтобы рассмотреть одежду и обувь.">
   </div>
 </dialog>
-<dialog id="answer" aria-labelledby="answer-title"><button class="close" type="button" aria-label="Закрыть ответ">×</button><h2 id="answer-title">Твоя анкета</h2><label for="response-text">Текст можно изменить перед отправкой.</label><textarea id="response-text" rows="6"></textarea><div class="answer-actions"><button class="button primary share-answer" type="button">Поделиться</button><button class="button outline copy-answer" type="button">Скопировать</button></div><p class="feedback" role="status" aria-live="polite"></p></dialog>
 
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body></html>
